@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SONORA — Music Playlist</title>
+<style>
+:root{--bg:#0b0d12;--panel:#141720;--panel2:#1b1f2a;--text:#f4f6fb;--muted:#969daf;--accent:#b6f36b;--accent2:#d9ff9f;--line:rgba(255,255,255,.08);--shadow:0 18px 50px rgba(0,0,0,.28)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1a2230 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh;padding-bottom:104px}.sidebar{border-right:1px solid var(--line);padding:28px 18px;position:sticky;top:0;height:100vh;background:rgba(11,13,18,.78);backdrop-filter:blur(18px)}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:2px;font-size:19px;margin:0 10px 38px}.brandmark{width:30px;height:30px;border-radius:10px;background:var(--accent);display:grid;place-items:center;color:#12160d;font-weight:900}.nav-label{font-size:10px;letter-spacing:1.7px;color:#687083;font-weight:800;margin:24px 12px 10px}.nav{display:flex;flex-direction:column;gap:5px}.nav button{display:flex;align-items:center;gap:13px;padding:12px;border-radius:12px;background:transparent;color:var(--muted);text-align:left;transition:.2s}.nav button.active,.nav button:hover{background:var(--panel2);color:var(--text)}.nav button.active .nav-icon{color:var(--accent)}.nav-icon{width:20px;text-align:center;font-size:17px}.side-bottom{position:absolute;bottom:24px;left:18px;right:18px;color:var(--muted);font-size:12px}.local-note{background:var(--panel);padding:13px;border-radius:14px;border:1px solid var(--line);margin-bottom:14px}.local-note strong{color:var(--accent);display:block;margin-bottom:4px}.main{min-width:0;padding:30px clamp(18px,4vw,52px)}.topbar{display:flex;align-items:center;gap:16px;margin-bottom:30px}.backforward{display:flex;gap:8px}.circle{width:35px;height:35px;border-radius:50%;background:#242936;color:#c6ccda}.search{flex:1;max-width:540px;position:relative}.search input{width:100%;border:1px solid var(--line);background:#171b24;color:var(--text);border-radius:13px;padding:12px 16px 12px 42px;outline:none}.search span{position:absolute;left:15px;top:10px;color:var(--muted)}.profile{margin-left:auto;display:flex;align-items:center;gap:9px;font-size:13px;color:#c7ccda}.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#d7ff8a,#638f44);color:#19210e;display:grid;place-items:center;font-weight:900}.hero{background:linear-gradient(115deg,#222c31,#283b2d 58%,#34452b);border:1px solid rgba(255,255,255,.07);border-radius:24px;padding:clamp(22px,4vw,42px);display:flex;align-items:center;justify-content:space-between;gap:22px;overflow:hidden;position:relative;min-height:245px}.hero:after{content:"";position:absolute;width:290px;height:290px;border:1px solid rgba(205,255,150,.15);border-radius:50%;right:12%;top:-70px;box-shadow:0 0 0 35px rgba(205,255,150,.03),0 0 0 75px rgba(205,255,150,.025)}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.8px;color:var(--accent);text-transform:uppercase}.hero h1{font-size:clamp(29px,4vw,48px);line-height:1.05;letter-spacing:-1.8px;margin:12px 0}.hero p{color:#bdc9bd;max-width:440px;margin:0 0 24px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.primary{background:var(--accent);color:#17200e;border-radius:12px;padding:12px 18px;font-weight:800}.secondary{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:12px 17px}.hero-art{position:relative;z-index:1;width:145px;height:145px;flex-shrink:0;border-radius:26px;background:linear-gradient(135deg,#c6fa7e,#7baf58);display:grid;place-items:center;color:#23341b;transform:rotate(7deg);box-shadow:0 22px 45px rgba(0,0,0,.25)}.hero-art svg{width:78px}.section{margin-top:34px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.section-head h2{font-size:20px;letter-spacing:-.5px;margin:0}.subtle{font-size:12px;color:var(--muted)}.text-btn{background:transparent;color:var(--muted);font-size:12px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.mix-card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:13px;min-width:0;transition:.2s}.mix-card:hover{transform:translateY(-3px);background:#1a1f29}.cover{aspect-ratio:1;border-radius:12px;margin-bottom:12px;display:grid;place-items:center;overflow:hidden;position:relative;background:linear-gradient(135deg,#405c47,#a2c96b)}.cover:before{content:"";width:64%;height:64%;border-radius:50%;border:1px solid rgba(255,255,255,.35);box-shadow:0 0 0 12px rgba(255,255,255,.05),0 0 0 26px rgba(255,255,255,.04)}.cover .glyph{position:absolute;font-size:34px;color:rgba(255,255,255,.86)}.cover.c2{background:linear-gradient(135deg,#372e58,#b17bd4)}.cover.c3{background:linear-gradient(135deg,#174e61,#53c4c2)}.cover.c4{background:linear-gradient(135deg,#6b382c,#e5a05b)}.mix-card h3{font-size:14px;margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mix-card p{font-size:12px;color:var(--muted);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mix-card .card-play{margin-top:13px;background:var(--accent);color:#17200e;border-radius:50%;width:36px;height:36px;font-size:16px;float:right}.playlist-row{display:flex;align-items:center;gap:13px;padding:11px 10px;border-radius:12px;border-bottom:1px solid rgba(255,255,255,.04)}.playlist-row:hover{background:rgba(255,255,255,.035)}.mini-cover{width:43px;height:43px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#4b684b,#c2df88);flex-shrink:0;font-size:18px}.track-meta{min-width:0;flex:1}.track-meta strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track-meta span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track-time{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.row-actions{display:flex;align-items:center;gap:8px}.icon-btn{background:transparent;color:#9aa2b3;padding:7px;border-radius:8px}.icon-btn:hover{color:var(--accent);background:#242936}.empty{padding:28px;border:1px dashed #343a49;border-radius:15px;color:var(--muted);text-align:center}.library-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.tool-btn{background:var(--panel2);border:1px solid var(--line);padding:10px 14px;border-radius:11px;font-size:13px}.tool-btn:hover{border-color:#68764f}.hidden{display:none!important}.player{position:fixed;z-index:10;bottom:0;left:0;right:0;min-height:92px;background:rgba(17,20,27,.94);border-top:1px solid var(--line);backdrop-filter:blur(22px);display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;gap:20px;padding:14px 26px}.now{display:flex;align-items:center;gap:12px;min-width:0}.now .mini-cover{width:48px;height:48px}.now .track-meta strong{font-size:13px}.heart{font-size:17px}.controls{display:flex;flex-direction:column;align-items:center;gap:7px}.control-buttons{display:flex;align-items:center;gap:17px}.control-buttons button{background:transparent;color:#aab1bf;font-size:17px}.control-buttons button:hover,.control-buttons button.on{color:var(--accent)}.control-buttons .play-main{width:35px;height:35px;border-radius:50%;background:#f3f5f0;color:#11151a;font-size:15px}.progress{display:flex;align-items:center;gap:10px;width:100%;max-width:540px;font-size:10px;color:#81899a}.range{appearance:none;height:4px;border-radius:10px;background:#3a404d;outline:none;flex:1;cursor:pointer}.range::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:var(--accent)}.range::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--accent);border:0}.extras{display:flex;justify-content:flex-end;align-items:center;gap:13px;color:#9ba3b4}.extras .range{max-width:95px}.toast{position:fixed;bottom:112px;left:50%;transform:translateX(-50%);background:#e4ffb8;color:#18200e;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;box-shadow:var(--shadow);z-index:20}.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(5px);display:grid;place-items:center;z-index:30;padding:18px}.modal{width:min(440px,100%);background:#181c25;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}.modal h2{margin:0 0 7px}.modal p{color:var(--muted);font-size:13px}.modal input{width:100%;background:#0e1117;border:1px solid #343a49;color:var(--text);padding:12px;border-radius:10px;margin:10px 0 15px}.modal-actions{display:flex;justify-content:flex-end;gap:10px}.mobile-menu{display:none}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-art{width:115px;height:115px}.player{grid-template-columns:1fr 1.4fr}.extras{display:none}}
+@media(max-width:720px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:12;top:auto;bottom:92px;left:10px;right:10px;width:auto;height:auto;padding:8px;border:1px solid var(--line);border-radius:16px;background:rgba(19,22,30,.95);display:flex;justify-content:center}.brand,.nav-label,.side-bottom{display:none}.nav{flex-direction:row;width:100%;justify-content:space-around}.nav button{flex:1;justify-content:center;padding:10px 6px;font-size:11px;gap:5px;flex-direction:column}.nav-icon{font-size:16px}.main{padding:20px 16px 145px}.topbar{margin-bottom:18px}.backforward,.profile{display:none}.search{max-width:none}.hero{min-height:230px}.hero-art{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.section{margin-top:26px}.player{bottom:0;padding:10px 13px;grid-template-columns:1fr auto;gap:8px;min-height:78px}.controls{align-items:flex-end}.control-buttons{gap:10px}.control-buttons .play-main{width:34px;height:34px}.progress{max-width:210px}.now .mini-cover{width:40px;height:40px}.now .track-meta span{max-width:120px}.track-time,.control-buttons .shuffle,.control-buttons .repeat{display:none}.extras{display:none}.sidebar{bottom:78px}.main{padding-bottom:180px}}
+@media(max-width:390px){.hero h1{font-size:29px}.hero p{font-size:13px}.hero{padding:22px}.cards{gap:8px}.mix-card{padding:9px}.control-buttons{gap:7px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><span class="brandmark">♫</span> SONORA</div>
+  <div style="width:100%">
+    <div class="nav-label">MENU</div>
+    <nav class="nav">
+      <button class="active" data-view="home"><span class="nav-icon">⌂</span>Home</button>
+      <button data-view="library"><span class="nav-icon">▤</span>Library</button>
+      <button data-view="favorites"><span class="nav-icon">♡</span>Liked</button>
+    </nav>
+    <div class="nav-label">PLAYLIST</div>
+    <nav class="nav" id="playlistNav">
+      <button data-view="playlist" data-playlist="Chill Vibes"><span class="nav-icon">◷</span>Chill Vibes</button>
+      <button data-view="playlist" data-playlist="Focus Mode"><span class="nav-icon">◈</span>Focus Mode</button>
+    </nav>
+    <button class="tool-btn" id="createPlaylist" style="width:100%;margin-top:14px">＋ Buat playlist</button>
+  </div>
+  <div class="side-bottom"><div class="local-note"><strong>♫ Musik milikmu</strong>Tambahkan file audio dari perangkat untuk mulai mendengarkan.</div>SONORA • Personal music space</div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div class="backforward"><button class="circle" aria-label="Back">‹</button><button class="circle" aria-label="Forward">›</button></div>
+    <div class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari lagu, artis, atau playlist..." autocomplete="off"></div>
+    <div class="profile"><div class="avatar">S</div><span>Listener</span></div>
+  </header>
+  <section id="homeView">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">YOUR SOUND. YOUR SPACE.</div>
+        <h1>Temukan mood<br>di setiap lagu.</h1>
+        <p>Putar koleksi musik sendiri, susun playlist, dan nikmati setiap momen dengan soundtrack pilihanmu.</p>
+        <div class="hero-actions"><button class="primary" id="heroPlay">▶ Putar koleksi</button><button class="secondary" id="heroAdd">＋ Tambah lagu</button></div>
+      </div>
+      <div class="hero-art"><svg viewBox="0 0 100 100" fill="none"><path d="M22 62V31l55-12v43" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="13" cy="68" rx="15" ry="10" fill="currentColor" transform="rotate(-20 13 68)"/><ellipse cx="67" cy="58" rx="15" ry="10" fill="currentColor" transform="rotate(-20 67 58)"/></svg></div>
+    </div>
+    <section class="section">
+      <div class="section-head"><h2>Made for your mood</h2><span class="subtle">PILIH SUASANA</span></div>
+      <div class="cards">
+        <article class="mix-card"><div class="cover"><span class="glyph">☾</span></div><h3>Chill Vibes</h3><p>Pelan, santai, nyaman</p><button class="card-play" data-mix="Chill Vibes" aria-label="Play Chill Vibes">▶</button></article>
+        <article class="mix-card"><div class="cover c2"><span class="glyph">✦</span></div><h3>Focus Mode</h3><p>Temani produktivitas</p><button class="card-play" data-mix="Focus Mode" aria-label="Play Focus Mode">▶</button></article>
+        <article class="mix-card"><div class="cover c3"><span class="glyph">☼</span></div><h3>Good Morning</h3><p>Awali hari dengan energi</p><button class="card-play" data-mix="Good Morning" aria-label="Play Good Morning">▶</button></article>
+        <article class="mix-card"><div class="cover c4"><span class="glyph">♫</span></div><h3>Late Night</h3><p>Musik untuk malam hari</p><button class="card-play" data-mix="Late Night" aria-label="Play Late Night">▶</button></article>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2>Recently added</h2><button class="text-btn" data-go="library">Lihat semua →</button></div>
+      <div id="recentList"></div>
+    </section>
+  </section>
+  <section id="libraryView" class="hidden">
+    <div class="section-head"><div><div class="eyebrow">YOUR COLLECTION</div><h2 style="margin-top:7px">Library</h2></div><span class="subtle" id="trackCount">0 lagu</span></div>
+    <div class="library-tools"><button class="tool-btn" id="addFiles">＋ Tambah file audio</button><button class="tool-btn" id="newPlaylist2">＋ Playlist baru</button><button class="tool-btn" id="clearLibrary">Bersihkan daftar</button></div>
+    <div id="libraryList"></div>
+  </section>
+  <section id="favoritesView" class="hidden">
+    <div class="section-head"><div><div class="eyebrow">YOUR HEART'S PICKS</div><h2 style="margin-top:7px">Liked Songs</h2></div></div><div id="favoritesList"></div>
+  </section>
+  <section id="playlistView" class="hidden">
+    <div class="section-head"><div><div class="eyebrow">YOUR PLAYLIST</div><h2 id="playlistTitle" style="margin-top:7px">Playlist</h2><p class="subtle" id="playlistDesc"></p></div><button class="primary" id="playlistPlay">▶ Play</button></div><div id="playlistList"></div>
+  </section>
+</main>
+</div>
+<footer class="player">
+  <div class="now">
+    <div class="mini-cover" id="nowCover">♫</div>
+    <div class="track-meta"><strong id="nowTitle">Belum ada lagu diputar</strong><span id="nowArtist">Tambahkan file audio untuk memulai</span></div>
+    <button class="icon-btn heart" id="nowLike" aria-label="Like song">♡</button>
+  </div>
+  <div class="controls">
+    <div class="control-buttons">
+      <button class="shuffle" id="shuffleBtn" title="Shuffle">⤨</button>
+      <button id="prevBtn" title="Previous">|‹</button>
+      <button class="play-main" id="playBtn" title="Play/Pause">▶</button>
+      <button id="nextBtn" title="Next">›|</button>
+      <button class="repeat" id="repeatBtn" title="Repeat">↻</button>
+    </div>
+    <div class="progress"><span id="currentTime">0:00</span><input class="range" id="seek" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div>
+  </div>
+  <div class="extras"><span>◖</span><input class="range" id="volume" type="range" min="0" max="1" step=".01" value=".8" aria-label="Volume"><span>◗</span></div>
+</footer>
+<input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac" multiple hidden>
+<div id="toast" class="toast hidden"></div>
+<div id="modalRoot"></div>
+<audio id="audio"></audio>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const audio=$('audio'), fileInput=$('fileInput');
+let tracks=[], playlists={'Chill Vibes':[],'Focus Mode':[]}, current=-1, queue=[], view='home', activePlaylist='', shuffle=false, repeat=0, toastTimer;
+const colors=['linear-gradient(135deg,#4b684b,#c2df88)','linear-gradient(135deg,#372e58,#b17bd4)','linear-gradient(135deg,#174e61,#53c4c2)','linear-gradient(135deg,#6b382c,#e5a05b)'];
+const fmt=s=>{if(!Number.isFinite(s))return '0:00';let m=Math.floor(s/60),sec=Math.floor(s%60);return m+':'+String(sec).padStart(2,'0')};
+function notify(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),2300)}
+function safeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function currentTrack(){return tracks[current]||null}
+function setView(v,pl=''){view=v;activePlaylist=pl;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v&&(v!=='playlist'||b.dataset.playlist===pl)));['home','library','favorites','playlist'].forEach(x=>$(x+'View').classList.toggle('hidden',x!==v));if(v==='playlist'){$('playlistTitle').textContent=pl;$('playlistDesc').textContent=(playlists[pl]||[]).length+' lagu';renderList($('playlistList'),(playlists[pl]||[]).map(id=>tracks.find(t=>t.id===id)).filter(Boolean));$('playlistPlay').onclick=()=>playCollection((playlists[pl]||[]).map(id=>tracks.findIndex(t=>t.id===id)).filter(i=>i>=0));}if(v==='library')renderLibrary();if(v==='favorites')renderFavorites()}
+function addFiles(files){let added=0;[...files].forEach(f=>{if(!f.type.startsWith('audio/')&&!/\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(f.name))return;const url=URL.createObjectURL(f);const base=f.name.replace(/\.[^.]+$/,'');let title=base,artist='File lokal';if(base.includes(' - ')){[artist,title]=base.split(' - ',2)}tracks.push({id:Date.now()+Math.random(),title,artist,url,file:f,liked:false,added:Date.now()});added++});if(added){notify(added+' lagu ditambahkan');renderAll();if(current<0)current=0;updatePlayer()}else notify('Pilih file audio yang valid')}
+function renderAll(){renderList($('recentList'),tracks.slice(-5).reverse().map(t=>t));renderLibrary();renderFavorites();renderPlaylistNav();$('trackCount').textContent=tracks.length+' lagu'}
+function renderPlaylistNav(){const nav=$('playlistNav');nav.innerHTML=Object.keys(playlists).map(name=>`<button data-view="playlist" data-playlist="${safeText(name)}"><span class="nav-icon">♫</span>${safeText(name)}</button>`).join('');nav.querySelectorAll('button').forEach(b=>b.onclick=()=>setView('playlist',b.dataset.playlist))}
+function renderLibrary(){let q=$('searchInput').value.toLowerCase();let list=tracks.filter(t=>(t.title+' '+t.artist).toLowerCase().includes(q));renderList($('libraryList'),list)}
+function renderFavorites(){renderList($('favoritesList'),tracks.filter(t=>t.liked))}
+function renderList(el,list){if(!list.length){el.innerHTML='<div class="empty">Belum ada lagu di sini.<br>Tambahkan file audio dari perangkatmu.</div>';return}el.innerHTML=list.map((t,i)=>{let idx=tracks.indexOf(t);return `<div class="playlist-row"><div class="mini-cover" style="background:${colors[idx%4]}">♫</div><div class="track-meta"><strong>${safeText(t.title)}</strong><span>${safeText(t.artist)}</span></div><div class="row-actions"><button class="icon-btn" data-like="${t.id}" title="Like">${t.liked?'♥':'♡'}</button><button class="icon-btn" data-play="${idx}" title="Play">▶</button><button class="icon-btn" data-add="${t.id}" title="Add to playlist">＋</button></div><span class="track-time">${t.file?fmt(t.file.duration||0):'—'}</span></div>`}).join('');el.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>playAt(+b.dataset.play));el.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>toggleLike(b.dataset.like));el.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>choosePlaylist(b.dataset.add))}
+function toggleLike(id){let t=tracks.find(t=>String(t.id)===String(id));if(t){t.liked=!t.liked;renderAll();updatePlayer();notify(t.liked?'Ditambahkan ke Liked Songs':'Dihapus dari Liked Songs')}}
+function updatePlayer(){let t=currentTrack();if(!t){$('nowTitle').textContent='Belum ada lagu diputar';$('nowArtist').textContent='Tambahkan file audio untuk memulai';$('nowCover').textContent='♫';$('nowLike').textContent='♡';return}$('nowTitle').textContent=t.title;$('nowArtist').textContent=t.artist;$('nowCover').style.background=colors[current%4];$('nowLike').textContent=t.liked?'♥':'♡';$('playBtn').textContent=audio.paused?'▶':'Ⅱ'}
+function playAt(idx){if(idx<0||idx>=tracks.length)return;current=idx;audio.src=tracks[idx].url;audio.play().then(()=>{updatePlayer();renderAll()}).catch(()=>{updatePlayer();notify('Tekan tombol play untuk memulai audio')});updatePlayer()}
+function playCollection(indices){if(!indices.length){notify('Tambahkan lagu terlebih dahulu');return}queue=indices;playAt(indices[0])}
+function next(){if(!tracks.length)return;if(repeat===2&&current>=0){audio.currentTime=0;audio.play();return}let pool=queue.length?queue:tracks.map((_,i)=>i);let pos=pool.indexOf(current);if(shuffle){let choices=pool.filter(i=>i!==current);current=choices.length?choices[Math.floor(Math.random()*choices.length)]:current}else current=pool[(pos+1)%pool.length];playAt(current)}
+function prev(){if(audio.currentTime>3){audio.currentTime=0;return}let pool=queue.length?queue:tracks.map((_,i)=>i);let pos=pool.indexOf(current);playAt(pool[(pos-1+pool.length)%pool.length]??0)}
+function choosePlaylist(id){let names=Object.keys(playlists);if(!names.length){createPlaylist();return}showModal('Tambahkan ke playlist','Pilih playlist untuk lagu ini.',`<select id="playlistSelect">${names.map(n=>`<option>${safeText(n)}</option>`).join('')}</select>`,()=>{let n=$('playlistSelect').value;if(!playlists[n].includes(Number(id)))playlists[n].push(Number(id));renderPlaylistNav();notify('Lagu ditambahkan ke '+n)})}
+function showModal(title,desc,field,onOk){$('modalRoot').innerHTML=`<div class="modal-back"><div class="modal"><h2>${safeText(title)}</h2><p>${safeText(desc)}</p>${field}<div class="modal-actions"><button class="tool-btn" id="modalCancel">Batal</button><button class="primary" id="modalOk">Simpan</button></div></div></div>`;$('modalCancel').onclick=()=>$('modalRoot').innerHTML='';$('modalOk').onclick=()=>{onOk();$('modalRoot').innerHTML=''}}
+function createPlaylist(){showModal('Playlist baru','Beri nama untuk playlist yang ingin kamu buat.','<input id="playlistName" placeholder="Nama playlist" maxlength="40">',()=>{let n=$('playlistName').value.trim();if(!n){notify('Nama playlist tidak boleh kosong');return}if(playlists[n]){notify('Playlist sudah ada');return}playlists[n]=[];renderPlaylistNav();notify('Playlist dibuat: '+n)})}
+function renderMix(name){let found=tracks.filter(t=>{let s=(t.title+' '+t.artist).toLowerCase();if(name==='Chill Vibes'||name==='Late Night')return /chill|lofi|ambient|slow|acoustic|night/i.test(s);if(name==='Focus Mode')return /focus|instrumental|study|piano|classical/i.test(s);return /upbeat|pop|happy|morning|dance/i.test(s)});if(!found.length)found=tracks.slice();playCollection(found.map(t=>tracks.indexOf(t)))}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view,b.dataset.playlist||''));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>setView(b.dataset.go));
+$('createPlaylist').onclick=$('newPlaylist2').onclick=createPlaylist;
+$('heroAdd').onclick=$('addFiles').onclick=()=>fileInput.click();fileInput.onchange=e=>{addFiles(e.target.files);fileInput.value=''};
+$('heroPlay').onclick=()=>playCollection(tracks.map((_,i)=>i));document.querySelectorAll('[data-mix]').forEach(b=>b.onclick=()=>renderMix(b.dataset.mix));
+document.querySelectorAll('[data-mix]').forEach(()=>{});document.querySelectorAll('.card-play').forEach(b=>b.onclick=()=>renderMix(b.dataset.mix));
+$('playBtn').onclick=()=>{if(!currentTrack()){fileInput.click();return}if(audio.paused)audio.play().catch(()=>{});else audio.pause();updatePlayer()};
+$('nextBtn').onclick=next;$('prevBtn').onclick=prev;$('shuffleBtn').onclick=()=>{shuffle=!shuffle;$('shuffleBtn').classList.toggle('on',shuffle);notify(shuffle?'Shuffle aktif':'Shuffle nonaktif')};
+$('repeatBtn').onclick=()=>{repeat=(repeat+1)%3;$('repeatBtn').classList.toggle('on',repeat>0);$('repeatBtn').textContent=repeat===2?'↻¹':'↻';notify(['Repeat nonaktif','Repeat playlist','Repeat satu lagu'][repeat])};
+$('nowLike').onclick=()=>{let t=currentTrack();if(t)toggleLike(t.id)};
+$('seek').oninput=()=>{if(audio.duration)audio.currentTime=(+$('seek').value/1000)*audio.duration};
+$('volume').oninput=()=>audio.volume=+$('volume').value;audio.volume=.8;
+audio.ontimeupdate=()=>{$('currentTime').textContent=fmt(audio.currentTime);$('duration').textContent=fmt(audio.duration);$('seek').value=audio.duration?audio.currentTime/audio.duration*1000:0};
+audio.onended=()=>{if(repeat===2){audio.currentTime=0;audio.play()}else next()};audio.onplay=updatePlayer;audio.onpause=updatePlayer;
+$('searchInput').oninput=()=>{if(view==='library')renderLibrary();else if(view==='home'){let q=$('searchInput').value.trim();if(q){setView('library');renderLibrary()}}};
+$('clearLibrary').onclick=()=>{if(!tracks.length){notify('Library sudah kosong');return}if(confirm('Hapus semua lagu dari daftar? File asli di perangkat tidak akan dihapus.')){audio.pause();tracks.forEach(t=>URL.revokeObjectURL(t.url));tracks=[];current=-1;queue=[];renderAll();updatePlayer();notify('Daftar lagu dibersihkan')}};
+renderAll();updatePlayer();
+})();
+</script>
+</body>
+</html>
